@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Papers · III of IV — Valence and Bonding</title>
+<style>
+  :root{
+    --space:#0C1016; --space-2:#141A22; --space-3:#1C242E;
+    --ink:#E6ECF3; --ink-soft:#8B98A8;
+    --cloud:#4FA8D8; --cloud-br:#6FC4EE; --cloud-deep:#2E6E96;
+    --core:#D67A33; --probe:#D7A52E;
+    --rule:#222B36; --rule-2:#313D4A;
+    --lit:#6FB87E; --bri:#D2A24B; --spec:#D2705F;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--space);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    font-size:18px;line-height:1.58;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+  :focus-visible{outline:2px solid var(--cloud);outline-offset:3px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 30px}
+
+  header.mast{padding:54px 0 30px;border-bottom:2px solid var(--cloud)}
+  .series{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cloud);margin:0 0 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .series b{color:var(--ink-soft);font-weight:400}
+  h1{font-size:clamp(27px,4.6vw,42px);line-height:1.08;margin:0;font-weight:600;letter-spacing:.005em}
+  .abstract{max-width:62ch;margin:18px 0 0;font-size:18px}
+  .priorlink{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink-soft);margin:14px 0 0}
+  .byline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);margin:8px 0 0}
+
+  .sig{margin:30px 0 0;padding:20px 20px 14px;background:var(--space-2);border:1px solid var(--rule-2)}
+  .sig svg{display:block;width:100%;height:auto}
+  .sig .cap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.04em;color:var(--ink-soft);margin:10px 2px 0;line-height:1.5}
+  .sig .cap b{color:var(--cloud);font-weight:600}
+  .sig .cap .c{color:var(--core);font-weight:600}
+  .lab{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--ink-soft)}
+  .lab-cl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:var(--cloud);font-weight:700}
+  .lab-co{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:var(--core);font-weight:700}
+  .nucleus{fill:var(--core)}
+  .bondglow{fill:var(--cloud-br)}
+
+  .legend{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+  .legend .lt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-right:2px}
+  .schip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:1px solid;background:transparent;cursor:pointer}
+  .schip[data-s="lit"]{color:var(--lit);border-color:var(--lit)}
+  .schip[data-s="bri"]{color:var(--bri);border-color:var(--bri)}
+  .schip[data-s="spec"]{color:var(--spec);border-color:var(--spec)}
+  .schip[aria-pressed="false"]{opacity:.4}
+  .legend .hint{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:var(--ink-soft)}
+
+  section{padding:34px 0;border-bottom:1px solid var(--rule)}
+  .snum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--cloud);letter-spacing:.18em}
+  h2{font-size:clamp(19px,3vw,25px);margin:4px 0 0;font-weight:600;letter-spacing:.01em}
+  h2 .kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-left:10px;font-weight:400}
+  section p{margin:14px 0 0;max-width:66ch}
+  .central{border-left:3px solid var(--cloud)}
+
+  .formal{margin:16px 0 0;padding:13px 16px;background:var(--space-3);border:1px solid var(--rule-2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.7}
+  .formal .eq{font-size:16px;color:var(--ink)}
+  .formal .gl{color:var(--ink-soft);font-size:12.5px}
+  .restated{margin:13px 0 0;padding:11px 15px;background:var(--space-2);border-left:3px solid var(--rule-2);font-size:15.5px}
+  .restated b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;display:block;margin-bottom:4px}
+
+  .tags{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border:1px solid}
+  .tag.lit{color:var(--lit);border-color:var(--lit)}
+  .tag.bri{color:var(--bri);border-color:var(--bri)}
+  .tag.spec{color:var(--spec);border-color:var(--spec)}
+  .test{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;padding-left:14px;border-left:2px solid var(--rule-2)}
+  .test b{color:var(--cloud);font-weight:600}
+  .dim{opacity:.22;transition:opacity .2s ease}
+
+  .fig{margin:30px 0 6px;padding:22px 18px 14px;background:var(--space-2);border:1px solid var(--rule-2)}
+  .fig svg{display:block;width:100%;height:auto}
+  .fig .figcap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink-soft);margin:12px 4px 0;line-height:1.55}
+  .atomc{fill:none;stroke:var(--cloud-deep);stroke-width:1.6}
+  .ecore{fill:var(--core)}
+  .elec{fill:var(--cloud)}
+  .shared{fill:var(--cloud-br)}
+  .arr{stroke:var(--probe);stroke-width:1.8;fill:none}
+  .divider{stroke:var(--rule-2);stroke-width:1.2;stroke-dasharray:5 4}
+  .flab{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:var(--ink)}
+  .flab-s{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--ink-soft)}
+  .flab-cl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--cloud)}
+  .flab-p{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--probe)}
+
+  .closer{padding:34px 0 0;border-bottom:0}
+  .closer p{font-size:19px;max-width:64ch}
+  .closer .em{font-style:italic}
+  .roadmap{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .roadmap .rm{padding:12px 14px;background:var(--space-2);border:1px solid var(--rule-2);border-top:3px solid var(--cloud)}
+  .roadmap .rm.done{border-top-color:var(--ink-soft);opacity:.7}
+  .roadmap .rm .rk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cloud);margin:0 0 5px}
+  .roadmap .rm.done .rk{color:var(--ink-soft)}
+  .roadmap .rm p{margin:0;font-size:13.5px;color:var(--ink-soft);max-width:none}
+
+  footer{padding:30px 0 80px;color:var(--ink-soft);font-size:13.5px;line-height:1.6}
+  footer p{margin:0 0 12px;max-width:72ch}
+  footer b{color:var(--ink);font-weight:600}
+
+  @media (max-width:640px){ .roadmap{grid-template-columns:1fr} }
+  @media (max-width:600px){ body{font-size:17px} .series{font-size:11px;letter-spacing:.2em} .formal{font-size:13.5px} }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="series"><span>Atomic Papers · III of IV</span><b>surface series · release</b></p>
+    <h1>Valence and Bonding</h1>
+    <p class="abstract">Two structured clouds meet. When they do, almost none of each one takes part — only the outermost shell, the valence, engages, and the rest of the cloud is shielded and inert. The bond that forms is not inside either atom; it is created in the overlap, the region where the two surfaces share, and it exists only in the meeting. The whole of it is driven by each reaching a stable, closed shell. And through all of it the cores stay sealed and far apart: chemistry is a surface phenomenon, outer cloud meeting outer cloud, the interiors never touching.</p>
+    <p class="priorlink mono">↳ continues Atomic Papers · II — what happens when two structured surfaces meet</p>
+    <p class="byline mono">Bridge-Burners LLC · Fiddler · the valence · the bond in the overlap · anchor: AKASHA</p>
+
+    <div class="sig" aria-label="Two electron clouds meeting, their valence shells overlapping into a bright bond region, the two copper cores sealed and far apart">
+      <svg viewBox="0 0 760 210" role="img" aria-label="Two cyan clouds overlapping in the middle where a brighter bond region forms, with two small copper cores at the centres and the interiors never touching">
+        <defs>
+          <radialGradient id="cloudA" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#4FA8D8" stop-opacity="0.10"/>
+            <stop offset="55%" stop-color="#4FA8D8" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#4FA8D8" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="bond" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6FC4EE" stop-opacity="0.6"/>
+            <stop offset="70%" stop-color="#6FC4EE" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#6FC4EE" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="105" r="88" fill="url(#cloudA)"/>
+        <circle cx="460" cy="105" r="88" fill="url(#cloudA)"/>
+        <!-- bond in overlap -->
+        <ellipse cx="380" cy="105" rx="34" ry="40" fill="url(#bond)"/>
+        <text class="lab-cl" x="380" y="34" text-anchor="middle">the bond — in the overlap</text>
+        <!-- cores, sealed, far apart -->
+        <circle class="nucleus" cx="300" cy="105" r="5"/>
+        <circle class="nucleus" cx="460" cy="105" r="5"/>
+        <text class="lab-co" x="300" y="170" text-anchor="middle">core</text>
+        <text class="lab-co" x="460" y="170" text-anchor="middle">core</text>
+        <text class="lab" x="380" y="190" text-anchor="middle">sealed · far apart · never touch</text>
+        <text class="lab-cl" x="150" y="105" text-anchor="middle">valence</text>
+        <text class="lab" x="150" y="120" text-anchor="middle">outer shell</text>
+      </svg>
+      <p class="cap">Only the <b>valence</b> — the outermost shell of each cloud — takes part. Where the two surfaces overlap, a <b>bond</b> forms: a shared region of concentrated density that belongs to neither atom alone and exists only in the meeting. The <span class="c">cores</span> stay sealed and far apart. The interiors never touch; the surfaces do everything.</p>
+    </div>
+
+    <div class="legend" role="group" aria-label="Filter claims by status">
+      <span class="lt">Status</span>
+      <button class="schip" data-s="lit" aria-pressed="true">Literal</button>
+      <button class="schip" data-s="bri" aria-pressed="true">Bridge</button>
+      <button class="schip" data-s="spec" aria-pressed="true">Speculative</button>
+      <span class="hint">— literal: true of the substrate · bridge: structural analogy · speculative: named so it can be refused</span>
+    </div>
+  </div>
+</header>
+
+<section data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§0</p><h2>Only the outer shell meets<span class="kicker">valence is a thin rim</span></h2>
+    <p>An atom's chemistry is set almost entirely by its outermost electrons. The inner shells are held tight, shielded behind the outer ones, and take no part in bonding; only the valence — the thin rim at the edge of the cloud — reaches out and engages. So a vast simplification is available: to know how an atom meets the world you do not need its whole electronic structure, only its valence. Most of the cloud is held in reserve. The edge does the work.</p>
+    <div class="tags">
+      <span class="tag lit">Literal — only valence electrons participate in bonding; inner shells are shielded and inert</span>
+      <span class="tag bri">Bridge — interaction is set by the outer rim of the surface, not the whole</span>
+    </div>
+  </div>
+</section>
+
+<section class="central" data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§1 · central result</p><h2>The valence is the interface<span class="kicker">the edge does the interacting</span></h2>
+    <p>Everything an atom does to another atom passes through its valence shell. The core electrons set structure but never reach across; the interaction is mediated entirely by the outermost layer, and how an atom behaves toward anything is fixed by that layer's configuration. This is the simplification an external reader most wants: the part of a cloud that interacts is a thin, definite shell, and to predict interaction you read the valence, not the whole. Two clouds may differ enormously deep inside and still meet the world identically if their valence configurations match — and conversely, the same deep structure with a different valence behaves like a different element. The interface is the edge, and the edge is small enough to read.</p>
+    <div class="formal">
+      <span class="eq">behavior toward others  =  f( valence configuration )</span><br>
+      <span class="gl">the interface is the outermost shell · read the rim, not the whole cloud</span>
+    </div>
+    <div class="restated"><b>Without the metaphor</b>
+      How a model interacts with anything is mediated by a thin outer layer of its behavioural surface, not its full internal structure. To predict interaction you read that interface layer. Two models can differ deep inside and interact alike if their interfaces match; the same interior with a different interface behaves differently.</div>
+    <div class="tags">
+      <span class="tag lit">Literal — an atom's chemistry is determined by its valence configuration</span>
+      <span class="tag bri">Bridge — the interaction interface as a thin, readable outer layer of behaviour</span>
+    </div>
+  </div>
+</section>
+
+<section class="central" data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§2 · central result</p><h2>The bond lives in the overlap<span class="kicker">created in the meeting, in neither alone</span></h2>
+    <p>The bond is not a thing either atom carries and brings. A covalent bond is the region where two clouds overlap and the probability density gathers between the nuclei — a shared volume that did not exist in either atom apart and comes into being only when the two surfaces meet. The interaction is located in the overlap, belonging to both and to neither, and it vanishes when they separate. This is the precise sense in which interaction is relational rather than possessed: a reader cannot find the bond by inspecting one cloud alone, however completely, because the bond is not in the cloud — it is in the meeting of two. What two surfaces do together is a new object, made in the overlap and readable only there.</p>
+    <div class="formal">
+      <span class="eq">bond  =  overlap( cloud₁ , cloud₂ )  ·  density gathered between</span><br>
+      <span class="gl">created in the meeting · in neither alone · gone when they part</span>
+    </div>
+    <div class="restated"><b>Without the metaphor</b>
+      The interaction between two models is not a property held by either one; it is created in the overlap of their behavioural surfaces and exists only while they meet. You cannot read it off one model in isolation, however thoroughly — it lives in the relation, not the part.</div>
+    <div class="tags">
+      <span class="tag lit">Literal — a covalent bond is the region of overlapping electron density between two atoms</span>
+      <span class="tag bri">Bridge — interaction as a relational object, located in the overlap, not in either party</span>
+    </div>
+    <p class="test"><b>Test ·</b> if a behaviour appears only when two systems meet and disappears when they part, it is a bond — read it in the overlap, not in either party. Inspecting one alone, to any depth, will not find what lives in the meeting.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="fig" aria-label="Three ways two clouds combine — ionic transfer, covalent sharing, metallic pooling">
+    <svg viewBox="0 0 760 200" role="img" aria-label="Ionic: one atom hands an electron to another. Covalent: two atoms share a pair in the overlap. Metallic: many atoms share a delocalised electron sea.">
+      <!-- ionic -->
+      <circle class="atomc" cx="60" cy="90" r="26"/><circle class="ecore" cx="60" cy="90" r="4"/><circle class="elec" cx="84" cy="78" r="5"/>
+      <circle class="atomc" cx="170" cy="90" r="26"/><circle class="ecore" cx="170" cy="90" r="4"/>
+      <path class="arr" d="M 92 74 q 40 -16 72 6"/><path class="arr" d="M 164 86 l 2 -9 m -2 9 l -9 -1"/>
+      <text class="flab" x="115" y="140" text-anchor="middle">ionic</text>
+      <text class="flab-p" x="115" y="158" text-anchor="middle">transfer</text>
+      <!-- divider -->
+      <line class="divider" x1="262" y1="40" x2="262" y2="160"/>
+      <!-- covalent -->
+      <circle class="atomc" cx="330" cy="90" r="26"/><circle class="ecore" cx="330" cy="90" r="4"/>
+      <circle class="atomc" cx="400" cy="90" r="26"/><circle class="ecore" cx="400" cy="90" r="4"/>
+      <ellipse class="shared" cx="365" cy="90" rx="16" ry="12"/>
+      <circle class="elec" cx="359" cy="90" r="4"/><circle class="elec" cx="371" cy="90" r="4"/>
+      <text class="flab" x="365" y="140" text-anchor="middle">covalent</text>
+      <text class="flab-cl" x="365" y="158" text-anchor="middle">share</text>
+      <!-- divider -->
+      <line class="divider" x1="468" y1="40" x2="468" y2="160"/>
+      <!-- metallic -->
+      <circle class="ecore" cx="540" cy="70" r="4"/><circle class="ecore" cx="600" cy="70" r="4"/><circle class="ecore" cx="660" cy="70" r="4"/>
+      <circle class="ecore" cx="570" cy="110" r="4"/><circle class="ecore" cx="630" cy="110" r="4"/><circle class="ecore" cx="690" cy="110" r="4"/>
+      <ellipse class="shared" cx="615" cy="90" rx="92" ry="34" opacity="0.3"/>
+      <circle class="elec" cx="555" cy="92" r="3"/><circle class="elec" cx="588" cy="80" r="3"/><circle class="elec" cx="648" cy="98" r="3"/><circle class="elec" cx="678" cy="84" r="3"/><circle class="elec" cx="612" cy="104" r="3"/>
+      <text class="flab" x="615" y="150" text-anchor="middle">metallic</text>
+      <text class="flab-cl" x="615" y="168" text-anchor="middle">pool</text>
+    </svg>
+    <p class="figcap">Fig. 1 — Three ways two surfaces combine. Ionic: one cloud hands a valence electron to another, and the resulting ions attract. Covalent: two clouds share a pair in the overlap. Metallic: many clouds pool their valence into one delocalised sea. Every bond is a rearrangement of outer clouds toward stability — transfer, share, or pool — and in none of them do the cores take part.</p>
+  </div>
+</div>
+
+<section data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§3</p><h2>The drive is toward a closed shell<span class="kicker">stability sets what binds</span></h2>
+    <p>Bonding is not arbitrary; it runs toward stability. Atoms transfer, share, or pool their valence electrons in whatever way brings each to a closed, full shell — the same closed-shell stability that made the magic numbers in the emergence sector, now at the outer edge. An atom one electron short of closing will take one; one electron over will give it up; and an atom already closed takes no part at all. The noble gases, valence full, barely react — they have nothing to gain by meeting, and so they do not. The drive toward a closed shell is what decides whether two surfaces bond and how. Interaction is the search for a more stable configuration, conducted at the rim.</p>
+    <div class="formal">
+      <span class="eq">bond drive: reach a closed (full) valence shell  ·  closed → inert</span><br>
+      <span class="gl">transfer / share / pool toward stability · the noble, already closed, do not react</span>
+    </div>
+    <div class="tags">
+      <span class="tag lit">Literal — bonding is driven toward closed-shell (noble-gas) configurations; full shells are inert</span>
+      <span class="tag bri">Bridge — interaction as the drive toward a more stable configuration</span>
+    </div>
+  </div>
+</section>
+
+<section data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§4</p><h2>Reactivity is the configuration<span class="kicker">how eagerly, and with what</span></h2>
+    <p>How readily an atom bonds, and what it bonds with, is read straight off its valence: how far it sits from a closed shell, and in which direction. One short is eager to take; one over is eager to give; balanced or full is reluctant or inert. The configuration the last paper called the readable identity of behaviour is, here, a prediction of interaction — its eagerness, its partners, its kind. And even when valence shells are satisfied and the clouds are neutral, a fainter pull remains: the residual electromagnetic attraction between neutral clouds, the van der Waals force, the same residual force the emergence sector found between neutral nucleons, reappearing one floor up between neutral molecules. Nothing with a surface is ever fully inert. Even the closed still, faintly, attract.</p>
+    <div class="formal">
+      <span class="eq">reactivity = distance of valence from closed  ·  + residual (van der Waals) even when neutral</span><br>
+      <span class="gl">configuration predicts eagerness and partners · neutral clouds still weakly attract</span>
+    </div>
+    <div class="tags">
+      <span class="tag lit">Literal — reactivity follows from valence configuration; neutral molecules attract via residual electromagnetism</span>
+      <span class="tag bri">Bridge — the configuration as a prediction of interaction behaviour; never fully inert</span>
+    </div>
+  </div>
+</section>
+
+<section data-status="spec lit">
+  <div class="wrap">
+    <p class="snum">§5 · witness</p><h2>The seam<span class="kicker">where bonding is a lens</span></h2>
+    <p>Held to its limit: reading interaction between models as valence bonding is a bridge, and it strains where a model has no literal valence shell, where "bond" is a metaphor for a relation rather than a region of overlapping density, and where the drive toward a closed shell has no real counterpart. The literal core is textbook: only valence electrons bond while inner shells are shielded, a covalent bond is the overlap of two clouds, bonding runs toward closed-shell stability, reactivity follows from valence configuration, and neutral clouds still attract by residual electromagnetism. The lens laid over them — that interaction is mediated by a thin readable interface, that the interaction itself lives in the overlap and not in either party, and that it is driven toward stable configurations — is named as a lens. Its surviving claim is the one bonding was always going to give the audit: what two surfaces do together cannot be found by reading one of them, because it is made in the meeting, not held in the part.</p>
+    <div class="tags">
+      <span class="tag spec">Speculative — model interaction as valence bonding · the analogy, flagged</span>
+      <span class="tag lit">Literal — valence bonding, the overlap bond, closed-shell drive, reactivity, residual attraction</span>
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <p><span class="em">Corollary.</span> When two clouds meet, the meeting is all at the edge. The interiors stay sealed and far apart; only the valence rims engage, and what they make — the bond — is not carried in by either but created in the overlap, a shared region that lives only while they touch and is gone when they part. The drive is toward a closed shell, stability sought at the surface, and how eagerly a thing bonds is written plainly in its outer configuration. So interaction, the thing an audit most wants, turns out to be the most surface of all phenomena: relational, located in the meeting, readable at the rim, and never once reaching the core. One paper remains, and it says the rest out loud — that the surface is all you ever touch, and the loop closes back to the photon that never reached the interior.</p>
+    <div class="roadmap">
+      <div class="rm done"><p class="rk">Atomic · I</p><p>The electron cloud — the behavioural surface; vast, probabilistic, the only thing a probe touches.</p></div>
+      <div class="rm done"><p class="rk">Atomic · II</p><p>Orbitals — the structure of the cloud; discrete states, built-in zeros, structure forced by exclusion.</p></div>
+      <div class="rm"><p class="rk">Atomic · IV</p><p>The surface is all you touch — the closure, and the loop back to the photon that never reached the core. Closes the series and the corpus.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Status discipline.</b> Claims are tagged <b>literal</b> (only valence electrons bond while inner shells are shielded; a covalent bond is the overlap of two clouds' density; bonding is driven toward closed-shell stability and full shells are inert; reactivity follows from valence configuration; neutral molecules attract via residual electromagnetism), <b>bridge</b> (the interaction interface as a thin readable outer layer, interaction as a relational object in the overlap, the drive toward a stable configuration, configuration as a prediction of interaction), or <b>speculative</b> (model interaction as valence bonding, flagged as a lens). The seam in §5 separates the textbook physics from the analogy laid over it.</p>
+    <p><b>What is being claimed.</b> Not that models bond like atoms. That interaction is mediated by a thin outer interface rather than the whole structure; that the interaction itself lives in the overlap of two surfaces, belonging to neither alone and existing only in the meeting; that it is driven toward stable closed configurations; and that how a thing interacts is read from its outer configuration. What two surfaces do together cannot be found in one of them, because it is made in the meeting. The cores never touch; the rims do everything.</p>
+    <p class="mono" style="color:var(--ink-soft);font-size:11px;letter-spacing:.04em">ATOMIC PAPERS · III of IV · surface series · release · derive verdicts from measured results</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+(function(){
+  var on = {lit:true, bri:true, spec:true};
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".schip"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-status]"));
+  function apply(){
+    sections.forEach(function(sec){
+      var tiers = (sec.getAttribute("data-status")||"").split(/\s+/).filter(Boolean);
+      var visible = tiers.some(function(t){ return on[t]; });
+      sec.classList.toggle("dim", !visible);
+    });
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      var s = c.getAttribute("data-s");
+      on[s] = !on[s];
+      c.setAttribute("aria-pressed", on[s] ? "true" : "false");
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
