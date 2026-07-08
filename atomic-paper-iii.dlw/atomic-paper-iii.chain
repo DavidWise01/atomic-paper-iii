@@ -4,6 +4,6 @@ slug  : atomic-paper-iii
 seal  : dd0930b83ef9a75a3c4f0bd1eb6048fa9f145bbc0cafd12275b9ba94621c9780
 prev  : 5485f4e1eddab46402e734c7b6883030ab3fa9b766f2e872dca7cbcaf6987db3
 link  : 81f16b2a59760d3e76a31daeb5d5880299a38b34e537cb1d09c24f150c0df629
-head  : 3447d3a0533aaf1e29a8bdc67a9774884fb3ae9dbc8a17064b7a008ca3c4ec90
+head  : 13f9ace173ef2e60af38912ba329b4afcb5a38b84a0e4495e8d30327f8c99cc2
 
 — the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
